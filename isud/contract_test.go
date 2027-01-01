@@ -236,8 +236,9 @@ func TestDataCapabilityEndpoints(t *testing.T) {
 		call func(*Client) (any, error)
 	}{
 		{"QueryVienna", "/ip/vienna/query", func(c *Client) (any, error) { return c.QueryVienna(context.Background(), url.Values{"mode": {"codes"}}) }},
+		{"QueryGlobalTrademarks", "/ip/trademark/global", func(c *Client) (any, error) { return c.QueryGlobalTrademarks(context.Background(), url.Values{"q": {"APPLE"}, "office": {"US"}}) }},
 		{"QueryGazette", "/ip/gazette/query", func(c *Client) (any, error) { return c.QueryGazette(context.Background(), url.Values{"mode": {"issues"}}) }},
-		{"QueryReview", "/ip/review/query", func(c *Client) (any, error) { return c.QueryReview(context.Background(), url.Values{"q": {"huawei"}}) }},
+		{"QueryReview", "/ip/review/query", func(c *Client) (any, error) { return c.QueryReview(context.Background(), url.Values{"q": {"huawei"}, "category": {"opposition"}}) }},
 		{"QueryIpr", "/ip/ipr/query", func(c *Client) (any, error) { return c.QueryIpr(context.Background(), url.Values{"mode": {"stats"}}) }},
 	}
 	for _, tc := range cases {

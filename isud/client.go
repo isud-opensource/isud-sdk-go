@@ -508,12 +508,17 @@ func (c *Client) QueryVienna(ctx context.Context, params url.Values) (any, error
 	return c.request(ctx, requestOptions{method: http.MethodGet, path: "/ip/vienna/query", params: params})
 }
 
+// QueryGlobalTrademarks 全球 28 法域商标全库检索（1.57 亿条，读类 1 点）。
+func (c *Client) QueryGlobalTrademarks(ctx context.Context, params url.Values) (any, error) {
+	return c.request(ctx, requestOptions{method: http.MethodGet, path: "/ip/trademark/global", params: params})
+}
+
 // QueryGazette 商标公告：CN 公告明细与期号 / 全球 7 局事件。
 func (c *Client) QueryGazette(ctx context.Context, params url.Values) (any, error) {
 	return c.request(ctx, requestOptions{method: http.MethodGet, path: "/ip/gazette/query", params: params})
 }
 
-// QueryReview 评审文书：CNIPA 298 万裁定书。
+// QueryReview 三类商标文书：CNIPA 405.2 万（review/opposition/registration）。
 func (c *Client) QueryReview(ctx context.Context, params url.Values) (any, error) {
 	return c.request(ctx, requestOptions{method: http.MethodGet, path: "/ip/review/query", params: params})
 }

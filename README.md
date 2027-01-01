@@ -63,15 +63,18 @@ func main() {
 | `GetMCPHealth` | GET /mcp/health |
 | `CallMCP` | POST /mcp |
 | `QueryVienna` | GET /ip/vienna/query（图形检索 VCL10 / 以图搜图） |
+| `QueryGlobalTrademarks` | GET /ip/trademark/global（全球 28 法域商标全库检索，1 点） |
 | `QueryGazette` | GET /ip/gazette/query（CN 公告 / 全球事件） |
-| `QueryReview` | GET /ip/review/query（CNIPA 评审文书 298 万） |
+| `QueryReview` | GET /ip/review/query（CNIPA 三类文书 405.2 万，category 分类） |
 | `QueryIpr` | GET /ip/ipr/query（海关备案 12 万，可选接入） |
 
 四个数据能力方法均为 GET、读类 1 点/次，接收 `url.Values` 参数，返回 `any`（原始 `data` JSON，结构随 `mode` 变化）：
 
 ```go
 codes, _ := client.QueryVienna(ctx, url.Values{"mode": {"codes"}, "q": {"王冠"}})
+global, _ := client.QueryGlobalTrademarks(ctx, url.Values{"q": {"APPLE"}, "office": {"US,WO"}, "limit": {"10"}})
 docs, _  := client.QueryReview(ctx, url.Values{"q": {"华为"}, "size": {"10"}})
+// 仅查异议决定书：url.Values{"category": {"opposition"}, "q": {"华为"}}
 filings, _ := client.QueryIpr(ctx, url.Values{"q": {"华为"}})
 ```
 
