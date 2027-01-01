@@ -76,7 +76,7 @@ func NewClient(opts ...ClientOption) (*Client, error) {
 		mcpBaseURL: MCPBaseURL,
 		timeout:    30 * time.Second,
 		maxRetries: 3,
-		userAgent:  "isud-sdk-go/1.0.1",
+		userAgent:  "isud-sdk-go/1.1.0",
 	}
 	for _, o := range opts {
 		o(c)
